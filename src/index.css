@@ -1,0 +1,125 @@
+@import url('https://fonts.googleapis.com/css2?family=Anybody:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-anybody: "Anybody", sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+/* 3D Extrusion & Button physics */
+.chunky-shadow {
+  box-shadow: 0 6px 0 0 rgba(0, 0, 0, 0.45);
+}
+
+.chunky-shadow-primary {
+  box-shadow: 0 6px 0 0 #584400, 0 8px 0 0 rgba(0,0,0,0.4);
+}
+
+.chunky-shadow-secondary {
+  box-shadow: 0 6px 0 0 #004880, 0 8px 0 0 rgba(0,0,0,0.4);
+}
+
+.chunky-shadow-red {
+  box-shadow: 0 6px 0 0 #930014, 0 8px 0 0 rgba(0,0,0,0.4);
+}
+
+.text-stroke-heavy {
+  -webkit-text-stroke: 2px #000000;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 3px 0 rgba(0, 0, 0, 0.9));
+}
+
+.text-stroke-medium {
+  -webkit-text-stroke: 1.5px #000000;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 2px 0 rgba(0, 0, 0, 0.95));
+}
+
+/* Custom Gradients and Glows */
+.brawl-attack-glow {
+  box-shadow: 0 0 25px rgba(255, 237, 195, 0.65), inset 0 4px 10px rgba(255, 255, 255, 0.5);
+}
+
+.ultimate-glow {
+  animation: pulse-glow 2s infinite ease-in-out;
+  box-shadow: 0 0 20px #e91e63, 0 6px 0 0 #9c1042;
+}
+
+.joystick-base {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 4px solid rgba(255, 255, 255, 0.2);
+}
+
+.hp-bar-fill {
+  background: linear-gradient(to bottom, rgba(255,255,255,0.4) 0%, rgba(255,255,255,0) 50%);
+}
+
+.glow-platform {
+  background: radial-gradient(circle, rgba(0, 148, 253, 0.35) 0%, rgba(17, 17, 37, 0) 70%);
+}
+
+.plastic-shine {
+  background: linear-gradient(135deg, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 50%);
+}
+
+/* Keyframes */
+@keyframes pulse-glow {
+  0%, 100% { filter: brightness(1); transform: scale(1); }
+  50% { filter: brightness(1.25); transform: scale(1.04); }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+  100% { transform: translateY(0px); }
+}
+
+.float-anim {
+  animation: float 4s ease-in-out infinite;
+}
+
+@keyframes energy-swirl {
+  0% { transform: rotate(0deg); opacity: 0.5; }
+  50% { opacity: 0.8; }
+  100% { transform: rotate(360deg); opacity: 0.5; }
+}
+
+.swirl-ring {
+  animation: energy-swirl 4s linear infinite;
+  border: 2.5px dashed rgba(255, 255, 255, 0.4);
+}
+
+/* Perspective Grid Arena Floor */
+.arena-container {
+  perspective: 900px;
+  overflow: hidden;
+}
+
+.arena-floor {
+  transform: rotateX(55deg);
+  background-size: 60px 60px;
+  background-image: 
+    linear-gradient(to right, rgba(255,255,255,0.06) 1.5px, transparent 1.5px),
+    linear-gradient(to bottom, rgba(255,255,255,0.06) 1.5px, transparent 1.5px);
+}
+
+/* Red Screen Flash for damage overlay */
+@keyframes red-flash {
+  0% { background-color: rgba(255, 0, 0, 0); }
+  50% { background-color: rgba(255, 0, 0, 0.35); }
+  100% { background-color: rgba(255, 0, 0, 0); }
+}
+
+.damage-overlay-active {
+  animation: red-flash 0.3s ease-out;
+}
+
+/* Custom Scrollbars */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
